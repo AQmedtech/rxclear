@@ -41,15 +41,17 @@ window.RxClearParser = (function () {
       [/\bQD\b/g, "once a day"],
       [/\bQHS\b/g, "every night at bedtime"],
       [/\bQAM\b/g, "every morning"],
-      [/\bPRN\b/g, "as needed"],
+      [/\bPRN\b/g, "as needed for"],
       [/\bPC\b/g, "with food"],
       [/\bAC\b/g, "before meals"],
       [/\bINH\b/g, "inhaled"],
       [/\bSOB\b/g, "shortness of breath"],
       [/\bHTN\b/g, "high blood pressure"],
+      [/\bBP\b/g, "blood pressure"],
+      [/\bedema\b/gi, "swelling (edema)"],
       [/\bT2DM\b|\bDM2\b/g, "Type 2 diabetes"],
       [/\bCHF\b|\bHFrEF\b/g, "heart failure"],
-      [/\bRTC\b/g, "return to clinic"],
+      [/\bRTC\b/g, "Return to clinic"],
       [/\bf\/u\b/gi, "follow-up"],
       [/\bED\b/g, "Emergency Room"],
       [/\bSTAT\b/g, "immediately"],
@@ -61,6 +63,8 @@ window.RxClearParser = (function () {
       out = out.replace(pair[0], pair[1]);
     });
 
+    // Clean up any accidental double "for for" after PRN expansion
+    out = out.replace(/\bas needed for for\b/gi, "as needed for");
     return out;
   }
 

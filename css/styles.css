@@ -497,8 +497,8 @@ body {
 
 /* Tab Bar */
 .workspace-tabs {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 22px;
   padding: 6px;
@@ -507,21 +507,27 @@ body {
 }
 
 .tab-btn {
-  flex: 1 1 170px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   min-height: 46px;
-  padding: 10px 14px;
+  padding: 10px 10px;
   border-radius: 10px;
   border: 2px solid transparent;
   background: transparent;
   color: var(--text-secondary);
   font-family: inherit;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 700;
+  text-align: center;
   cursor: pointer;
+}
+
+@media (max-width: 780px) {
+  .workspace-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .tab-btn:hover {
@@ -892,19 +898,21 @@ body {
   color: var(--urgent-text);
 }
 
-/* Accessible Toast Confirmation Banner */
+/* Accessible Toast Confirmation Banner (Centered to avoid bottom-right badges) */
 .toast-banner {
   position: fixed;
   bottom: 24px;
-  right: 24px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 1200;
-  max-width: 380px;
-  padding: 14px 18px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 14px 20px;
   border-radius: var(--radius-md);
   background: var(--brand-primary);
   color: var(--brand-on-primary);
   font-weight: 700;
   font-size: 0.92rem;
+  text-align: center;
   box-shadow: var(--shadow-lg);
   border: 2px solid var(--focus-ring-offset);
 }

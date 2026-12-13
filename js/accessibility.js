@@ -83,12 +83,8 @@ window.RxClearA11y = (function () {
 
   function setProfile(profile) {
     state.profile = profile;
-    // Automatically enable reading ruler for Dyslexia mode (user can still toggle off)
-    if (profile === "dyslexia") {
-      state.rulerOn = true;
-    } else if (profile === "standard") {
-      state.rulerOn = false;
-    }
+    // Automatically enable reading ruler for Dyslexia mode only (user can still toggle manually)
+    state.rulerOn = profile === "dyslexia";
     savePrefs();
     applyState();
 
