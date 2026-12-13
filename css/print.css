@@ -1,0 +1,75 @@
+/* ==========================================================================
+   RxClear Printable 1-Page Patient Care Card Stylesheet
+   Turns any discharge plan into a clean, clinic-ready handout
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  * {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  body {
+    font-size: 11pt !important;
+    line-height: 1.4 !important;
+  }
+
+  .a11y-toolbar,
+  .site-header,
+  .hero-strip,
+  .case-picker-section,
+  .workspace-tabs,
+  .adhd-step-controls,
+  .reading-ruler,
+  .speak-btn,
+  .no-print,
+  .site-footer,
+  .teachback-panel,
+  .custom-input-panel {
+    display: none !important;
+  }
+
+  .print-card-header {
+    display: block !important;
+    border-bottom: 2px solid #000 !important;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+
+  .workspace-shell {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .tab-panel {
+    display: block !important;
+    margin-bottom: 16px !important;
+    page-break-inside: avoid;
+  }
+
+  .tab-panel[data-print-hide="true"] {
+    display: none !important;
+  }
+
+  .med-card,
+  .redflag-card,
+  .summary-box {
+    border: 1.5px solid #222 !important;
+    padding: 10px !important;
+    margin-bottom: 8px !important;
+    page-break-inside: avoid;
+  }
+
+  .timeline-grid,
+  .redflag-grid {
+    display: block !important;
+  }
+}

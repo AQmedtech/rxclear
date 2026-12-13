@@ -1,0 +1,153 @@
+/* ==========================================================================
+   RxClear Design Tokens & Accessibility Profile Themes
+   Designed for WCAG 2.1 AAA contrast, clinical calm, and sensory adaptability
+   ========================================================================== */
+
+:root {
+  /* Core Palette — Warm Ceramic & Clinical Teal */
+  --bg-page: #f7f6f2;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eff2f0;
+  --bg-elevated: #ffffff;
+
+  --text-primary: #122121;
+  --text-secondary: #374c4c;
+  --text-muted: #526767;
+
+  --brand-primary: #0b5d5a;
+  --brand-primary-hover: #084745;
+  --brand-primary-soft: #e3f2f1;
+  --brand-on-primary: #ffffff;
+
+  /* Semantic Clinical Colors (Paired with Icons & Shapes — Never Color Alone) */
+  --safe-bg: #e7f6ee;
+  --safe-border: #18794e;
+  --safe-text: #0f4c31;
+
+  --caution-bg: #fef6e4;
+  --caution-border: #b4690e;
+  --caution-text: #6e3c00;
+
+  --urgent-bg: #fdeceb;
+  --urgent-border: #b42318;
+  --urgent-text: #7a140d;
+
+  --info-bg: #e8f1fb;
+  --info-border: #1d5fa7;
+  --info-text: #123c6b;
+
+  /* Borders & Elevation */
+  --border-subtle: #d5dedc;
+  --border-strong: #9cb0ad;
+  --focus-ring: #0b5d5a;
+  --focus-ring-offset: #ffffff;
+
+  --shadow-sm: 0 1px 2px rgba(18, 33, 33, 0.06);
+  --shadow-md: 0 6px 20px rgba(18, 33, 33, 0.08);
+  --shadow-lg: 0 14px 36px rgba(18, 33, 33, 0.12);
+
+  /* Typography */
+  --font-sans: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --font-size-base: 16px;
+  --line-height-base: 1.6;
+  --letter-spacing-base: 0em;
+  --word-spacing-base: 0em;
+
+  /* Spacing & Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --container-max: 1160px;
+}
+
+/* ==========================================================================
+   Profile 2: Low-Vision Mode (WCAG AAA Ultra-High Contrast + Large Print)
+   ========================================================================== */
+[data-profile="low-vision"] {
+  --bg-page: #0a0c0e;
+  --bg-surface: #13171c;
+  --bg-subtle: #1c2229;
+  --bg-elevated: #1c2229;
+
+  --text-primary: #ffffff;
+  --text-secondary: #eef3f7;
+  --text-muted: #d0dbe4;
+
+  --brand-primary: #ffdd4a;
+  --brand-primary-hover: #ffe880;
+  --brand-primary-soft: #2b2714;
+  --brand-on-primary: #0a0c0e;
+
+  --safe-bg: #0e291d;
+  --safe-border: #4ade80;
+  --safe-text: #d1fae5;
+
+  --caution-bg: #2e2007;
+  --caution-border: #fbbf24;
+  --caution-text: #fef3c7;
+
+  --urgent-bg: #350f12;
+  --urgent-border: #f87171;
+  --urgent-text: #fee2e2;
+
+  --info-bg: #0f243d;
+  --info-border: #60a5fa;
+  --info-text: #dbeafe;
+
+  --border-subtle: #5a6a7a;
+  --border-strong: #ffffff;
+  --focus-ring: #ffdd4a;
+  --focus-ring-offset: #0a0c0e;
+
+  --font-size-base: 20px;
+  --line-height-base: 1.75;
+}
+
+/* ==========================================================================
+   Profile 3: Dyslexia-Friendly Mode (Warm Cream, Wide Spacing, Clear Anchors)
+   ========================================================================== */
+[data-profile="dyslexia"] {
+  --bg-page: #fdf6e3;
+  --bg-surface: #fffdf5;
+  --bg-subtle: #f5ebd1;
+  --bg-elevated: #fffdf5;
+
+  --text-primary: #1b1f24;
+  --text-secondary: #2e343c;
+  --text-muted: #454d57;
+
+  --brand-primary: #144e63;
+  --brand-primary-hover: #0d3a4a;
+  --brand-primary-soft: #e3f0f4;
+
+  --border-subtle: #d6c8a3;
+  --border-strong: #8c7b53;
+
+  --font-sans: "OpenDyslexic", "Comic Sans MS", "Atkinson Hyperlegible", Verdana, sans-serif;
+  --font-size-base: 18px;
+  --line-height-base: 1.9;
+  --letter-spacing-base: 0.055em;
+  --word-spacing-base: 0.16em;
+}
+
+/* ==========================================================================
+   Profile 4: ADHD Focus Mode (Calm Low-Stimulation, Single-Focus Emphasis)
+   ========================================================================== */
+[data-profile="adhd"] {
+  --bg-page: #f2f4f3;
+  --bg-surface: #ffffff;
+  --bg-subtle: #e7ecea;
+  --brand-primary: #1c5b57;
+  --brand-primary-soft: #e4f0ef;
+  --line-height-base: 1.75;
+}
+
+/* Font Scale Multipliers (User Autonomy Override) */
+[data-font-scale="100"] { --user-scale: 1; }
+[data-font-scale="115"] { --user-scale: 1.15; }
+[data-font-scale="130"] { --user-scale: 1.3; }
+[data-font-scale="150"] { --user-scale: 1.5; }

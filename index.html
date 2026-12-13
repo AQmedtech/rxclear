@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en" data-profile="standard" data-font-scale="100">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="RxClear — Accessible hospital discharge and prescription translator built for low-vision, dyslexic, neurodivergent, older, and low-health-literacy patients. 100% private in-browser."
+  />
+  <title>RxClear — Accessible Hospital Discharge &amp; Medication Companion</title>
+  <meta property="og:title" content="RxClear — Accessible Hospital Discharge &amp; Medication Companion" />
+  <meta
+    property="og:description"
+    content="Turn confusing hospital discharge notes into calm, WCAG AAA accessible care plans with Low-Vision, Dyslexia, and ADHD modes — 100% private in-browser."
+  />
+  <meta property="og:type" content="website" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b5d5a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-weight='800' font-size='28'%3ERx%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Optional Atkinson Hyperlegible font (Braille Institute) with instant offline fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/print.css" media="print" />
+</head>
+<body>
+  <!-- Skip Navigation for Keyboard & Screen-Reader Users -->
+  <a class="skip-link" href="#main-workspace">Skip to main care plan</a>
+
+  <!-- Screen Reader Live Announcements -->
+  <div id="a11y-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Movable Dyslexia Reading Ruler -->
+  <div id="reading-ruler" class="reading-ruler" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       Persistent Accessibility Toolbar
+       ====================================================================== -->
+  <nav class="a11y-toolbar" aria-label="Accessibility preferences">
+    <div class="a11y-toolbar-inner">
+      <div class="a11y-group" role="group" aria-label="Accessibility profiles">
+        <span class="a11y-label">Profile:</span>
+        <button type="button" class="chip-btn" data-set-profile="standard" aria-pressed="true">
+          Standard
+        </button>
+        <button type="button" class="chip-btn" data-set-profile="low-vision" aria-pressed="false">
+          Low-Vision (AAA)
+        </button>
+        <button type="button" class="chip-btn" data-set-profile="dyslexia" aria-pressed="false">
+          Dyslexia
+        </button>
+        <button type="button" class="chip-btn" data-set-profile="adhd" aria-pressed="false">
+          ADHD Focus
+        </button>
+      </div>
+
+      <div class="a11y-group" role="group" aria-label="Display and audio controls">
+        <span class="a11y-label">Text:</span>
+        <button type="button" id="font-dec-btn" class="icon-btn" aria-label="Decrease text size">
+          A−
+        </button>
+        <span id="font-scale-display" class="a11y-label" style="margin:0 4px;" aria-live="off">100%</span>
+        <button type="button" id="font-inc-btn" class="icon-btn" aria-label="Increase text size">
+          A+
+        </button>
+
+        <button
+          type="button"
+          id="toggle-ruler-btn"
+          class="icon-btn"
+          aria-pressed="false"
+          title="Toggle movable horizontal reading guide"
+        >
+          Ruler
+        </button>
+
+        <button
+          type="button"
+          id="speech-speed-btn"
+          class="icon-btn"
+          title="Change voice read-aloud speed"
+          aria-label="Voice read-aloud speed: 1 times"
+        >
+          1x
+        </button>
+
+        <button
+          type="button"
+          id="open-shortcuts-btn"
+          class="icon-btn"
+          title="Keyboard shortcuts (?)"
+          aria-label="Open keyboard shortcuts guide"
+        >
+          ?
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================================================================
+       Site Header & Clinical Mission Strip
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-row">
+        <div class="brand-lockup">
+          <div class="brand-logo" aria-hidden="true">Rx</div>
+          <div>
+            <h1 class="brand-title">RxClear</h1>
+            <p class="brand-subtitle">Accessible Discharge &amp; Medication Companion</p>
+          </div>
+        </div>
+
+        <div class="privacy-pill" role="note">
+          <span aria-hidden="true">🔒</span>
+          <span>100% Private • Processed Locally in Browser</span>
+        </div>
+      </div>
+
+      <section class="hero-strip" aria-label="About RxClear">
+        <div class="hero-copy">
+          <h2>Turn confusing hospital discharge notes into calm, accessible care plans.</h2>
+          <p>
+            Built from clinical ward experience to reduce preventable medication errors for patients
+            with low vision, dyslexia, ADHD, cognitive fatigue, or limited medical literacy.
+          </p>
+        </div>
+        <div class="hero-badges">
+          <span class="meta-badge">UN SDG 3 • Health</span>
+          <span class="meta-badge">UN SDG 10 • Inclusion</span>
+          <span class="meta-badge">WCAG 2.1 AAA Ready</span>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       Main Content
+       ====================================================================== -->
+  <main id="main-workspace" class="container">
+    <!-- Clinical Case Selector -->
+    <section class="case-picker-section" aria-labelledby="case-picker-heading">
+      <div class="section-header-row">
+        <h2 id="case-picker-heading" class="section-title">
+          1. Choose a Real Clinical Discharge Case — or Paste Your Own
+        </h2>
+        <p class="section-hint">Zero signup required. Click any scenario to experience RxClear live.</p>
+      </div>
+
+      <div id="case-grid" class="case-grid" role="group" aria-label="Clinical discharge cases"></div>
+
+      <!-- Custom Prescription Parser Drawer -->
+      <div id="custom-input-panel" class="custom-input-panel" hidden>
+        <label for="custom-note-input" class="section-title" style="display:block;margin-bottom:8px;">
+          Paste Any Prescription or Hospital Discharge Note
+        </label>
+        <p class="section-hint" style="margin-bottom:10px;">
+          RxClear decodes medical shorthand (PO, BID, TID, QHS, PRN, AC/PC, INH, SOB, etc.) 100% on your device.
+        </p>
+        <textarea
+          id="custom-note-input"
+          class="custom-textarea"
+          placeholder="Example: Metformin 500mg PO BID PC. Lisinopril 10mg PO QAM. Return to ED STAT for chest pain or SOB."
+        ></textarea>
+        <div class="custom-actions">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="fill-sample-custom-btn" class="btn-secondary">
+              Load Sample Pneumonia Note
+            </button>
+            <button
+              type="button"
+              id="dictate-custom-btn"
+              class="btn-secondary"
+              aria-pressed="false"
+            >
+              🎙️ Dictate Note
+            </button>
+          </div>
+          <button type="button" id="parse-custom-btn" class="btn-primary">
+            Translate Into Accessible Care Plan →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patient Workspace Shell -->
+    <section class="workspace-shell" aria-labelledby="workspace-case-title">
+      <!-- Print-only header -->
+      <div class="print-card-header">
+        <h2 id="print-card-title" style="margin:0 0 4px;">RxClear Accessible Care Card</h2>
+        <p id="print-card-date" style="margin:0;font-size:10pt;"></p>
+      </div>
+
+      <div class="workspace-header">
+        <div>
+          <h2 id="workspace-case-title" class="patient-case-title">Loading care plan...</h2>
+          <p id="workspace-case-subtitle" class="patient-case-subtitle"></p>
+        </div>
+        <div class="workspace-actions no-print">
+          <button type="button" id="copy-caregiver-btn" class="btn-secondary">
+            📋 Copy for Caregiver
+          </button>
+          <button type="button" id="print-card-btn" class="btn-secondary">
+            🖨️ Print 1-Page Care Card
+          </button>
+        </div>
+      </div>
+
+      <!-- ADHD Focus Mode Step-by-Step Navigator -->
+      <div class="adhd-step-controls" role="region" aria-label="ADHD focus mode step navigation">
+        <strong id="adhd-step-label">Focus Step 1 of 4</strong>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="adhd-prev-btn" class="btn-secondary">← Previous Step</button>
+          <button type="button" id="adhd-next-btn" class="btn-primary">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- 4-Tab Patient Workspace Navigation -->
+      <div class="workspace-tabs" role="tablist" aria-label="Care plan sections">
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-summary"
+          data-tab="summary"
+          aria-controls="panel-summary"
+          aria-selected="true"
+        >
+          1. Plain Summary
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-schedule"
+          data-tab="schedule"
+          aria-controls="panel-schedule"
+          aria-selected="false"
+        >
+          2. Daily Meds
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-redflags"
+          data-tab="redflags"
+          aria-controls="panel-redflags"
+          aria-selected="false"
+        >
+          3. Red Flags
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-teachback"
+          data-tab="teachback"
+          aria-controls="panel-teachback"
+          aria-selected="false"
+        >
+          4. Teach-Back Check
+        </button>
+      </div>
+
+      <!-- ====================================================================
+           PANEL 1: Plain-Language Summary + Cognitive Load Slider
+           ==================================================================== -->
+      <div
+        id="panel-summary"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-summary"
+        data-panel="summary"
+      >
+        <div class="slider-card no-print">
+          <div class="slider-header">
+            <label for="reading-level-slider" style="font-weight:800;">
+              Cognitive Load &amp; Reading Simplicity
+            </label>
+            <span id="reading-level-label" class="level-pill">Level 2: Plain Language</span>
+          </div>
+          <input
+            type="range"
+            id="reading-level-slider"
+            class="level-range"
+            min="1"
+            max="3"
+            step="1"
+            value="2"
+            aria-label="Choose reading simplicity from 1 original clinical note to 3 ultra-simple steps"
+          />
+          <div class="slider-stops" aria-hidden="true">
+            <span>1. Original Clinical Note</span>
+            <span>2. Plain Language</span>
+            <span>3. Ultra-Simple Steps</span>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-box-header">
+            <h3>Your Care Plan in Clear Words</h3>
+            <button type="button" id="speak-summary-btn" class="speak-btn">
+              🔊 Listen to Summary
+            </button>
+          </div>
+          <div id="summary-dynamic-content"></div>
+        </div>
+
+        <div class="jargon-section no-print">
+          <div class="section-header-row">
+            <h3 class="section-title">Medical Shorthand Decoded</h3>
+            <span id="jargon-count" class="section-hint"></span>
+          </div>
+          <div id="jargon-grid" class="jargon-grid"></div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           PANEL 2: Visual Daily Medication Schedule
+           ==================================================================== -->
+      <div
+        id="panel-schedule"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-schedule"
+        data-panel="schedule"
+        hidden
+      >
+        <div class="progress-banner no-print">
+          <div>
+            <strong id="med-progress-text">0 of 0 scheduled doses checked off today</strong>
+            <div class="progress-bar-track" style="margin-top:6px;" aria-hidden="true">
+              <div id="med-progress-fill" class="progress-bar-fill" style="width:0%;"></div>
+            </div>
+          </div>
+          <button type="button" id="reset-checks-btn" class="btn-secondary">
+            Reset Today's Checks
+          </button>
+        </div>
+
+        <div id="timeline-grid" class="timeline-grid"></div>
+      </div>
+
+      <!-- ====================================================================
+           PANEL 3: Colorblind-Safe Red-Flag Triage & Follow-Up
+           ==================================================================== -->
+      <div
+        id="panel-redflags"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-redflags"
+        data-panel="redflags"
+        hidden
+      >
+        <div class="redflag-grid">
+          <article class="redflag-card is-emergency" aria-labelledby="emergency-heading">
+            <div class="redflag-header">
+              <div class="redflag-badge">
+                <span class="shape-indicator shape-octagon" aria-hidden="true">!</span>
+                <h3 id="emergency-heading" style="margin:0;">GO TO EMERGENCY NOW</h3>
+              </div>
+              <button type="button" id="speak-emergency-btn" class="speak-btn">
+                🔊 Listen
+              </button>
+            </div>
+            <ul id="emergency-flags-list" class="redflag-list"></ul>
+          </article>
+
+          <article class="redflag-card is-clinic" aria-labelledby="clinic-heading">
+            <div class="redflag-header">
+              <div class="redflag-badge">
+                <span class="shape-indicator shape-triangle" aria-hidden="true">▲</span>
+                <h3 id="clinic-heading" style="margin:0;">CALL YOUR CLINIC</h3>
+              </div>
+              <button type="button" id="speak-clinic-btn" class="speak-btn">
+                🔊 Listen
+              </button>
+            </div>
+            <ul id="clinic-flags-list" class="redflag-list"></ul>
+          </article>
+        </div>
+
+        <div class="followup-box">
+          <h3>📅 Follow-Up Appointment &amp; Next Steps</h3>
+          <p id="followup-text" style="margin:0;"></p>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           PANEL 4: Clinical Teach-Back Comprehension Check
+           ==================================================================== -->
+      <div
+        id="panel-teachback"
+        class="tab-panel teachback-panel"
+        role="tabpanel"
+        aria-labelledby="tab-teachback"
+        data-panel="teachback"
+        data-print-hide="true"
+        hidden
+      >
+        <div class="teachback-intro">
+          <h3>Clinical "Teach-Back" Confidence Check</h3>
+          <p>
+            Doctors and nurses use the Teach-Back method to make sure discharge instructions are
+            crystal clear — never a test of you, always a check of how clearly we explained your plan.
+          </p>
+        </div>
+
+        <div id="teachback-list" class="quiz-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Footer & Clinical Safety Disclaimer
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RxClear</strong> — Built for <strong>Hack4Service: AccessHack 2026</strong>.
+        Designed with clinical medical insight to make post-hospital care accessible to everyone.
+      </div>
+      <div>
+        <strong>Safety Note:</strong> Educational &amp; accessibility aid only. Never replaces your
+        physician or pharmacist's direct medical advice.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Confirmation Banner -->
+  <div id="toast-banner" class="toast-banner no-print" role="status" aria-live="polite" hidden></div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div
+    id="shortcuts-modal"
+    class="modal-backdrop no-print"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="shortcuts-modal-title"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="shortcuts-modal-title">Keyboard Shortcuts</h2>
+        <button type="button" id="close-shortcuts-btn" class="icon-btn" aria-label="Close shortcuts dialog">
+          ✕
+        </button>
+      </div>
+      <ul class="shortcut-list">
+        <li><span>Switch to Plain Summary</span><kbd class="kbd-badge">1</kbd></li>
+        <li><span>Switch to Daily Meds</span><kbd class="kbd-badge">2</kbd></li>
+        <li><span>Switch to Red Flags</span><kbd class="kbd-badge">3</kbd></li>
+        <li><span>Switch to Teach-Back Check</span><kbd class="kbd-badge">4</kbd></li>
+        <li><span>Copy Plan for Family Caregiver</span><kbd class="kbd-badge">C</kbd></li>
+        <li><span>Print 1-Page Care Card</span><kbd class="kbd-badge">P</kbd></li>
+        <li><span>Open / Close This Guide</span><kbd class="kbd-badge">?</kbd></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Modular Client-Side Scripts (Works both offline via file:// and hosted via HTTPS) -->
+  <script defer src="js/clinicalData.js"></script>
+  <script defer src="js/clinicalParser.js"></script>
+  <script defer src="js/accessibility.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
